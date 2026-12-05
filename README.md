@@ -2,18 +2,19 @@
 
 A Deep Learning project that predicts the next word in a sequence using two Recurrent Neural Network architectures: **LSTM (Long Short-Term Memory)** and **GRU (Gated Recurrent Unit)**.
 
-This project explores how recurrent neural networks learn patterns from text and generate the next words based on a user-provided input sequence. It also compares the performance of LSTM and GRU models through a Streamlit web application.
+This project explores how recurrent neural networks learn patterns from text and generate words based on a user-provided input sequence. It also compares LSTM and GRU models through an interactive Streamlit web application.
 
 ## Project Overview
 
 The models are trained on Shakespeare's *Hamlet* text from the NLTK Gutenberg corpus.
 
-The project follows an end-to-end NLP workflow:
+The project follows an end-to-end Natural Language Processing (NLP) workflow:
 
 - Text data collection and exploration
 - Text preprocessing and tokenization
 - N-gram sequence generation
 - Sequence padding
+- Word embedding
 - LSTM and GRU model development
 - Model training and evaluation
 - Next-word prediction using sampling techniques
@@ -22,21 +23,25 @@ The project follows an end-to-end NLP workflow:
 ## Features
 
 - Next-word prediction using LSTM and GRU.
-- Switch between both trained models in the web application.
+- Switch between both trained models.
 - Generate multiple words from a seed sentence.
-- Adjustable temperature for controlling prediction randomness.
+- Adjustable temperature to control prediction randomness.
 - Top-K sampling to explore alternative word predictions.
 - Training performance visualization.
-- LSTM vs GRU comparison.
+- LSTM vs GRU model comparison.
+- Interactive web application built with Streamlit.
 
 ## Dataset
 
 **Source:** NLTK Gutenberg Corpus  
 **Text:** Shakespeare's *Hamlet*
 
-The original text contains approximately 162,881 characters and 29,605 words.
+The dataset contains approximately:
 
-The text is converted to lowercase and tokenized before creating input sequences.
+- 162,881 characters
+- 29,605 words
+
+The text is converted to lowercase and tokenized before generating training sequences.
 
 ## Data Preprocessing
 
@@ -47,7 +52,7 @@ The following preprocessing steps were performed:
 3. Tokenized the text using the Keras Tokenizer.
 4. Generated n-gram sequences to create input-output training samples.
 5. Applied padding to make sequences equal in length.
-6. Separated the input features and target words.
+6. Separated input features and target words.
 7. Split the dataset into training and validation sets.
 
 ### Dataset Details
@@ -75,7 +80,7 @@ The LSTM architecture consists of:
 - LSTM Layer (100 units)
 - Dense Output Layer (4,818 units, Softmax activation)
 
-**Total parameters:** 1,219,418
+**Total Parameters:** 1,219,418
 
 ### 2. GRU Model
 
@@ -87,7 +92,7 @@ The GRU architecture consists of:
 - GRU Layer (100 units)
 - Dense Output Layer (4,818 units, Softmax activation)
 
-**Total parameters:** 1,157,418
+**Total Parameters:** 1,157,418
 
 ### Training Configuration
 
@@ -110,7 +115,9 @@ The best validation accuracy observed during training:
 | LSTM | 6.57% | 1,219,418 |
 | GRU | 6.55% | 1,157,418 |
 
-The two models achieved nearly identical validation accuracy. The GRU model has fewer parameters, but it did not demonstrate a meaningful improvement in validation accuracy.
+Both models achieved nearly identical validation accuracy.
+
+The GRU model has fewer parameters than the LSTM model, but it did not demonstrate a meaningful improvement in validation accuracy.
 
 ### Training Observations
 
@@ -125,27 +132,50 @@ These results highlight the challenges of next-word prediction with a relatively
 
 **Note:** The validation results are based on a random split of overlapping n-gram sequences. Because neighboring sequences can share much of their text, this evaluation does not represent performance on a completely unseen text source.
 
-## Prediction
+## Text Generation
 
 The project uses temperature and Top-K sampling to generate text.
 
-- **Temperature:** Controls the randomness of word selection.
-- **Top-K:** Limits sampling to the K most likely next words.
+**Temperature:** Controls the randomness of word selection.
+
+- Lower temperature generally produces more predictable outputs.
+- Higher temperature generally produces more varied outputs.
+
+**Top-K Sampling:** Limits the selection to the K most likely next words.
 
 The Streamlit application allows users to:
 
 1. Select LSTM or GRU.
 2. Enter a starting sentence.
-3. Choose how many words to generate.
+3. Choose the number of words to generate.
 4. Adjust temperature and Top-K values.
 5. Generate the predicted text.
 
 Generated sentences are experimental and may not always be grammatically correct or contextually meaningful.
 
+## Application Screenshots
+
+### Application Interface
+
+![Application Interface](screenshots/app-interface.png)
+
+### LSTM Text Generation
+
+![LSTM Text Generation](screenshots/lstm-text-generation.png)
+
+### GRU Text Generation
+
+![GRU Text Generation](screenshots/gru-text-generation.png)
+
 ## Project Structure
 
 ```text
 LSTM-GRU-Next-Word-Prediction/
+│
+├── screenshots/
+│   ├── app-interface.png
+│   ├── lstm-text-generation.png
+│   └── gru-text-generation.png
 │
 ├── app.py
 ├── data_collection.py
@@ -194,7 +224,7 @@ cd LSTM-GRU-Next-Word-Prediction
 python -m venv venv
 ```
 
-### 4. Activate the environment
+### 4. Activate the virtual environment
 
 **Windows:**
 
@@ -217,6 +247,8 @@ streamlit run app.py
 ```
 
 The application will open in your browser.
+
+The trained model files and tokenizer files are included in the repository, so you can use the existing models without training them again.
 
 ## Technologies Used
 
@@ -241,6 +273,7 @@ Through this project, I explored:
 - Model training and validation.
 - Early stopping and overfitting.
 - Temperature and Top-K sampling.
+- Comparing deep learning architectures.
 - Building an interactive NLP application using Streamlit.
 
 ## Future Improvements
@@ -248,11 +281,13 @@ Through this project, I explored:
 - Train on a larger and more diverse text dataset.
 - Experiment with different embedding dimensions and model architectures.
 - Improve generalization through better evaluation strategies.
-- Explore advanced text-generation techniques.
-- Experiment with Transformer-based language models.
+- Experiment with advanced text-generation techniques.
+- Explore Transformer-based language models.
 
 ## Author
 
 **Humera Shaikh**
 
 GitHub: [skhumera0202](https://github.com/skhumera0202)
+
+**Project Repository:** [LSTM-GRU-Next-Word-Prediction](https://github.com/skhumera0202/LSTM-GRU-Next-Word-Prediction)
