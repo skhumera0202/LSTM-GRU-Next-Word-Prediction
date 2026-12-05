@@ -179,7 +179,7 @@ LSTM-GRU-Next-Word-Prediction/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/LSTM-GRU-Next-Word-Prediction.git
+git clone https://github.com/skhumera0202/LSTM-GRU-Next-Word-Prediction.git
 ```
 
 ### 2. Navigate to the project directory
